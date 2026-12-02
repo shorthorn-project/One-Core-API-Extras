@@ -47,12 +47,14 @@
 
 [ProductInstall.DontDelayUntilReboot]
     CopyFiles=Osldr.files
-    CopyFiles= System32.files		
-    ;CopyFiles=MustReplace.System32.files
-
+    CopyFiles= System32.files
+	
 [ProductInstall.CopyFilesAlways]
-    CopyFiles=CopyAlways.DriverCab.files
-    CopyFiles=CopyAlways.Cache.files
+    CopyFiles  = Drivers.CoreDriverFiles
+    CopyFiles  = System32.files
+
+[ProductInstall.ReplaceFilesIfExist]
+	CopyFiles = CoreDriverFiles		
 
 [ProductInstall.ProfessionalFiles]
     AddReg=Product.Add.Reg.Professional
@@ -77,18 +79,21 @@
     HKLM,"SYSTEM\CurrentControlSet\Services\EventLog\System\Clussvc","EventMessageFile"
 
 [Product.Add.Reg]
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%,"Installed",0x10001,1
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%,"Backup Dir",0,""
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%,"Installed By",0,""
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%,"Installed On",0,""
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%,"Service Pack",0x10001,%SERVICE_PACK_NUMBER%
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%,"Valid",0x10001,1
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\,"Flags",0,""
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\,"New File",0,""
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\,"New Link Date",0,""
-    HKLM,SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\,"Old Link Date",0,""
-    HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%,"ReleaseType",0,%SECURITY_UPDATE%
-    HKLM,SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%,"ParentKeyName",0,"OperatingSystem"
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%","Installed",0x10001,1
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%","Backup Dir",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%","Installed By",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%","Installed On",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%","Service Pack",0x10001,%SERVICE_PACK_NUMBER%
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%","Valid",0x10001,1
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\","Flags",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\","New File",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\","New Link Date",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Hotfix\%SP_SHORT_TITLE%\File 1\","Old Link Date",0,""
+	HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%","DisplayName",0x00000000,"%SP_TITLE%"
+	HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%","DisplayVersion",0x00000000,%OCAMS_VERSION%
+	HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%","ParentKeyName",0x00000000,"OperatingSystem"
+	HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%","ParentDisplayName",0x00000000,"%PARENT_DISPLAY_NAME%"
+	HKLM,"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\%SP_SHORT_TITLE%","ReleaseType",0x00000000,"HotFix"
 
 [Del.Reg.Uninstall]
 
@@ -127,12 +132,6 @@
 
 [ProcessesToRun]
     "updatehal.exe"
-	
-[ProductInstall.CopyFilesAlways]
-    CopyFiles  = Drivers.CoreDriverFiles
-
-[ProductInstall.ReplaceFilesIfExist]
-	CopyFiles = CoreDriverFiles	
 
 [System32.files]
 	apphelp.dll, osfiles\XP\xpspapphelp.dll
@@ -146,6 +145,7 @@
     ntdll.dll,osfiles\XP\xpspntdll.dll
 	gdibase.dll, osfiles\XP\xpspgdibase.dll
 	kernel32.dll, osfiles\XP\xpspkernel32.dll
+	olebase.dll, osfiles\XP\xpspolebase.dll
 	sorttbls.nls, osfiles\XP\xpspsorttbls.nls
 	userbase.dll, osfiles\XP\xpspuserbase.dll	
 	uxtheme.dll, osfiles\XP\xpspuxtheme.dll
@@ -155,6 +155,8 @@
 	
 [Drivers.CoreDriverFiles]
 	mountmgr.sys, osfiles\XP\Drivers\mountmgr.sys	
+	msfs.sys, osfiles\XP\Drivers\msfs.sys	
+	npfs.sys, osfiles\XP\Drivers\npfs.sys	
 	videoprt.sys, osfiles\XP\Drivers\videoprt.sys	
 	watchdog.sys, osfiles\XP\Drivers\watchdog.sys
 
